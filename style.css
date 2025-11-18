@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+}
+
+:root {
+  --cell-size: 0;
+  --cell-color: #000000;
+}
+
+* {
+  font-family: Roboto, Verdna, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* main flex */
+.main {
+  display: flex;
+  flex-direction: column;
+  background-color: #1E1E1E; /* dark mode! */
+  min-height: 100dvh;
+  padding: 10px 10%; /* slightly space things away from the walls */
+}
+
+.header>.logo {
+  font-size: 24px;
+  color: #F9FAF8;
+  padding-bottom: 10px;
+}
+
+/* todo - I want to handle the size of the grid a bit better */
+.etch-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 600px;
+  /* centering */
+  align-self: center;
+  aspect-ratio: 1/1;
+  max-height: min(600px, 60dvh);
+  /* each cell is just a div (dynamic view point)*/
+  & .cell {
+    background-color: white;
+    flex-basis: var(--cell-size);
+    border: 1px solid #1E1E1E;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  & .controls-top {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    & * {
+    width: 50px;
+    aspect-ratio: 1/1;
+    border: 2px solid #CCCCCC;
+    border-radius: 50%;
+    align-content: center;
+    text-align: center;
+    }
+    & .solid {
+      background-color: var(--cell-color);
+    }
+    & .rainbowmode {
+      background:  linear-gradient(
+        135deg,
+        red 10%,
+        orange,
+        yellow,
+        green,
+        blue,
+        purple 80%
+      )
+    }
+    & .selected {
+      border: 2px solid #7777FF;
+    }
+  }
+  & .controls-mid {
+    display: flex;
+    margin-top: 10px;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding: 32px;
+ }
+
+.text {
+  margin-top: 10px;
+  color: #E5E7EB;
+}
